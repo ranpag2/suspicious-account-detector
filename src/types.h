@@ -47,12 +47,6 @@ struct Dataset {
     std::string       catatan;               // catatan mengenai deteksi
 };
 
-// Rentang indeks setengah terbuka [awal, akhir) hasil pencarian. Kosong jika awal == akhir.
-struct Rentang {
-    int awal  = 0;
-    int akhir = 0;
-};
-
 // ---- Kunci jawaban: bentuknya terbuka, isinya hanya Red (tulis) dan Purple (baca)
 
 // Kebenaran untuk satu rekening. rek[i] di dataset[k] berpasangan dengan label[k][i].
@@ -66,7 +60,6 @@ using LabelSet = std::vector<Label>;
 // ---- Detektor (Blue) -------------------------------------------------------
  
 // Ambang yang bisa diubah user lewat menu 4.4 dan dipakai menu 2 berikutnya.
-// Nilai awal sama dengan contoh tampilan di menu.md ("min 20 trx masuk, rasio >= 0.70").
 // Konstanta lain milik detektor (batas aliran dana) ada di detector.cpp.
 struct Ambang {
     int    minTrxMasuk = 5;     // minimal jumlah trx masuk untuk dianggap terindikasi langsung

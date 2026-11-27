@@ -39,4 +39,3 @@ std::string teksAmbang(const Ambang& a);
 //      sehingga rantai berlapis ikut tertangkap.
 // flag ditentukan sepenuhnya oleh aturan di atas.
 HasilDeteksi deteksi(Dataset& d, const Ambang& a);
-HasilDeteksi deteksi(Dataset& d);   // memakai ambangSaatIni()

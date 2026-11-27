@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cstdio> // format angka
 
-#include "config.h"
 #include "detector.h"
 
 namespace {
@@ -113,27 +112,4 @@ std::vector<RecallPola> recallPerPola(const Dataset& d, const LabelSet& l) {
         if (d.rek[i].flag) ++it->terdeteksi;
     }
     return hasil;
-}
-
-Ambang ambangTerbaik(const Dataset& d, const LabelSet& l, double& f1Terbaik) {
-    static const int TRX[] = {1, 2, 3, 5, 8, 10, 15, 20, 25, 30, 40, 50, 75, 100};
-
-    Dataset salinan = d;   // deteksi menimpa hasil, jadi dikerjakan pada salinan
-    Ambang terbaik;
-    f1Terbaik = -1.0;
-    for (int trx : TRX) {
-        for (int persenRasio = 30; persenRasio <= 100; persenRasio += 5) {
-            Ambang a;
-            a.minTrxMasuk = trx;
-            a.minRasio    = persenRasio / 100.0;
-            deteksi(salinan, a);
-            const double f1 = evaluasi(salinan, l).f1;
-            if (f1 > f1Terbaik) {
-                f1Terbaik = f1;
-                terbaik = a;
-            }
-        }
-    }
-    if (f1Terbaik < 0.0) f1Terbaik = 0.0;
-    return terbaik;
 }

@@ -50,7 +50,3 @@ std::string alasanLolos(const Rek& r, const Ambang& a);
 
 // Recall per pola, urutan sesuai kemunculan pertama. Hanya rekening jahat.
 std::vector<RecallPola> recallPerPola(const Dataset& d, const LabelSet& l);
-
-// Mencari ambang dengan F1 tertinggi pada dataset ini (grid tetap). Seri dimenangkan
-// ambang yang ditemukan lebih dulu. `f1Terbaik` diisi pecahan 0-1. d tidak diubah.
-Ambang ambangTerbaik(const Dataset& d, const LabelSet& l, double& f1Terbaik);

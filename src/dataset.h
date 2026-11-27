@@ -16,7 +16,6 @@ extern std::vector<LabelSet> label;
 
 // ---- Akses ringan ----------------------------------------------------------
 int  jumlahDataset();                  // dataset.size()
-bool indeksValid(int k);               // 0 <= k < jumlahDataset()
 int  cariSeed(unsigned seed);          // indeks dataset dengan seed itu, atau -1
 
 // ---- Bantuan untuk pembuat data --------------------------------------------

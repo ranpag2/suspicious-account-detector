@@ -18,14 +18,6 @@
 //   > 0  elemen berada SESUDAH sasaran
 // Hasilnya harus monoton mengikuti urutan data (data terurut menaik).
 
-// Indeks pertama yang banding(...) >= 0 (v.size() jika tidak ada).
-template <class T, class Banding>
-int batasBawah(const std::vector<T>& v, Banding banding);
-
-// Indeks pertama yang banding(...) > 0 (v.size() jika tidak ada).
-template <class T, class Banding>
-int batasAtas(const std::vector<T>& v, Banding banding);
-
 // Indeks salah satu elemen yang cocok, atau -1.
 template <class T, class Banding>
 int cariBiner(const std::vector<T>& v, Banding banding);
@@ -36,37 +28,10 @@ int cariBiner(const std::vector<T>& v, Banding banding);
 // Nomor lengkap, mis. "R0145". Mengembalikan indeks rekening atau -1.
 int cariRekening(const std::vector<Rek>& rek, const std::string& no);
 
-// Semua rekening yang nomornya diawali teks tersebut, mis. "R01" mencakup
-// R0100 sampai R0199. Hasil [awal, akhir) kosong jika tidak ada. Awalan kosong
-// mencakup semua rekening.
-Rentang cariAwalanRekening(const std::vector<Rek>& rek, const std::string& awalan);
-
 // Pemeriksaan syarat: apakah nomor rekening terurut menaik tanpa duplikat.
 bool nomorTerurut(const std::vector<Rek>& rek);
 
 // ---- Implementasi template -------------------------------------------------
-
-template <class T, class Banding>
-int batasBawah(const std::vector<T>& v, Banding banding) {
-    int kiri = 0, kanan = static_cast<int>(v.size());   // jawaban ada di [kiri, kanan]
-    while (kiri < kanan) {
-        const int tengah = kiri + (kanan - kiri) / 2;
-        if (banding(v[tengah]) < 0) kiri = tengah + 1;
-        else                        kanan = tengah;
-    }
-    return kiri;
-}
-
-template <class T, class Banding>
-int batasAtas(const std::vector<T>& v, Banding banding) {
-    int kiri = 0, kanan = static_cast<int>(v.size());
-    while (kiri < kanan) {
-        const int tengah = kiri + (kanan - kiri) / 2;
-        if (banding(v[tengah]) <= 0) kiri = tengah + 1;
-        else                         kanan = tengah;
-    }
-    return kiri;
-}
 
 template <class T, class Banding>
 int cariBiner(const std::vector<T>& v, Banding banding) {

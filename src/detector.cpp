@@ -104,5 +104,3 @@ HasilDeteksi deteksi(Dataset& d, const Ambang& a) {
     d.status = Status::SUDAH;
     return h;
 }
-
-HasilDeteksi deteksi(Dataset& d) { return deteksi(d, ambangAktif); }

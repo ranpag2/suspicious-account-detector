@@ -8,7 +8,7 @@
 #include "dataset.h"
 #include "detector.h"
 #include "evaluation.h"
-#include "generator.h"    // Red: int buatDataset(unsigned seed, std::string& alasan)
+#include "generator.h"
 #include "searching.h"
 #include "statistics.h"
 #include "util.h"
@@ -29,13 +29,6 @@ std::string ambilPesan() {
     std::string p;
     p.swap(gPesan);
     return p;
-}
-
-std::string pangkas(const std::string& s) {
-    std::size_t a = 0, b = s.size();
-    while (a < b && (s[a] == ' ' || s[a] == '\t')) ++a;
-    while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\t')) --b;
-    return s.substr(a, b - a);
 }
 
 std::string bacaTeks() {
@@ -170,7 +163,6 @@ void menuBuatData() {
             pesan(st == StatusBaca::BUKAN_ANGKA ? "Seed harus berupa angka bulat >= 0." : "Seed harus antara 0 dan 4294967295.");
             continue;
         }
-        if (seed == SEED_ACAK) seed = seedAcak();
 
         std::string alasan;
         const int k = buatDataset(seed, alasan);
@@ -246,8 +238,8 @@ void statTerindikasi() {
 
     SpecTabel s;
     s.judul = judul;
-    s.info = {infoAmbang(ambangUntuk(k)), infoDataset(d), "Urut menurut total dana masuk"};
-    s.header = {"Rek", "Trx", "Dana Masuk", "Dana Keluar", "Rasio", "Status"};
+    s.info = {infoAmbang(ambangUntuk(k)), infoDataset(d), "Urut menurut rasio tertinggi"};
+    s.header = {"Rek", "Trx Masuk", "Dana Masuk", "Dana Keluar", "Rasio", "Status"};
     s.kolomCari = {0};
     for (int i : peringkatTerindikasi(d)) {
         const Rek& r = d.rek[static_cast<std::size_t>(i)];
@@ -543,13 +535,13 @@ void menuUtama() {
         for (;;) {
             tampilMenuUtama(ambilPesan());
             int v = 0;
-            if (!bacaPilihan(v, 0, 5)) continue;
+            if (!bacaPilihan(v, 0, 4)) continue;
             if (v == 0) break;
             if (v == 1) {
                 menuBuatData();
                 continue;
             }
-            if (jumlahDataset() == 0) {   // menu 2-5 diblokir sebelum ada data
+            if (jumlahDataset() == 0) {   // menu 2-4 diblokir sebelum ada data
                 pesan("Data belum ada. Pilih menu 1 dulu.");
                 continue;
             }

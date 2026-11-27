@@ -2,19 +2,11 @@
 
 #include <cctype>
 #include <charconv>
-#include <chrono>
 #include <cmath>
 #include <cstdlib>
 #include <string>
 
 namespace {
-
-std::string pangkas(const std::string& s) {
-    std::size_t a = 0, b = s.size();
-    while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;
-    while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;
-    return s.substr(a, b - a);
-}
 
 // Mengubah teks menjadi long long. '+' di depan diterima.
 StatusBaca parseLL(const std::string& teks, long long& hasil) {
@@ -42,6 +34,14 @@ StatusBaca parseLL(const std::string& teks, long long& hasil) {
 }
 
 }  // namespace
+
+std::string pangkas(const std::string& s) {
+    std::size_t a = 0, b = s.size();
+    while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;
+    while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;
+    return s.substr(a, b - a);
+}
+
 
 // ---- Input -----------------------------------------------------------------
 
@@ -90,76 +90,9 @@ StatusBaca parseDouble(const std::string& teks, double& hasil, double min, doubl
     return StatusBaca::OK;
 }
 
-StatusBaca bacaInt(std::istream& in, int& hasil, int min, int max) {
-    std::string baris;
-    if (bacaBaris(in, baris) == StatusBaca::SELESAI) return StatusBaca::SELESAI;
-    return parseInt(baris, hasil, min, max);
-}
-
-StatusBaca bacaUnsigned(std::istream& in, unsigned& hasil, unsigned min, unsigned max) {
-    std::string baris;
-    if (bacaBaris(in, baris) == StatusBaca::SELESAI) return StatusBaca::SELESAI;
-    return parseUnsigned(baris, hasil, min, max);
-}
-
-StatusBaca bacaDouble(std::istream& in, double& hasil, double min, double max) {
-    std::string baris;
-    if (bacaBaris(in, baris) == StatusBaca::SELESAI) return StatusBaca::SELESAI;
-    return parseDouble(baris, hasil, min, max);
-}
-
-StatusBaca bacaInt(int& hasil, int min, int max) { return bacaInt(std::cin, hasil, min, max); }
-StatusBaca bacaUnsigned(unsigned& hasil, unsigned min, unsigned max) { return bacaUnsigned(std::cin, hasil, min, max); }
-StatusBaca bacaDouble(double& hasil, double min, double max) { return bacaDouble(std::cin, hasil, min, max); }
-
-// ---- Acak ------------------------------------------------------------------
-
-unsigned seedAcak() {
-    std::random_device rd;
-    unsigned s = rd();
-    // Di sebagian lingkungan random_device bisa deterministik, jadi campur dengan waktu.
-    s ^= static_cast<unsigned>(std::chrono::steady_clock::now().time_since_epoch().count());
-    return s == 0 ? 1u : s;
-}
-
-Acak::Acak(unsigned seed) : mesin_(seed) {}
-
-std::uint64_t Acak::berikutnya() { return static_cast<std::uint64_t>(mesin_()); }
-
-long long Acak::antaraLL(long long bawah, long long atas) {
-    if (bawah >= atas) return bawah;
-    const std::uint64_t lebar = static_cast<std::uint64_t>(atas) - static_cast<std::uint64_t>(bawah) + 1u;
-    if (lebar == 0) return static_cast<long long>(berikutnya());   // seluruh rentang 64 bit
-    // Tolak nilai di ekor supaya setiap hasil punya peluang yang sama persis.
-    const std::uint64_t maks = ~std::uint64_t{0};
-    const std::uint64_t batas = maks - (maks % lebar + 1u) % lebar;
-    std::uint64_t r = berikutnya();
-    while (r > batas) r = berikutnya();
-    return static_cast<long long>(static_cast<std::uint64_t>(bawah) + r % lebar);
-}
-
-int Acak::antara(int bawah, int atas) {
-    return static_cast<int>(antaraLL(bawah, atas));
-}
-
-double Acak::pecahan() {
-    return static_cast<double>(berikutnya() >> 11) * (1.0 / 9007199254740992.0);   // 2^53
-}
-
-bool Acak::peluang(double p) {
-    if (p <= 0.0) return false;
-    if (p >= 1.0) return true;
-    return pecahan() < p;
-}
-
 // ---- Persentase ------------------------------------------------------------
 
 double persen(long long bagian, long long total) {
     if (total <= 0) return 0.0;
     return static_cast<double>(bagian) * 100.0 / static_cast<double>(total);
-}
-
-std::string rentangJam(int jam) {
-    auto dua = [](int x) { return (x < 10 ? "0" : "") + std::to_string(x); };
-    return dua(jam) + "-" + dua((jam + 1) % 24);
 }

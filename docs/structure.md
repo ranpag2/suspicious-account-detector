@@ -11,23 +11,20 @@ suspicious-account-detector/
 │   ├── config.h              # konstanta: batas jumlah, daftar peran, batas nominal, label
 │   ├── types.h               # definisi struct transaksi dan rekening
 │   │
-│   ├── dataset.h / dataset.cpp     # penyimpanan data (transaksi, rekening, penanda siap)
-│   ├── util.h / util.cpp     # input angka aman, angka acak, persentase
+│   ├── dataset.h / .cpp      # penyimpanan data (transaksi, rekening, penanda siap)
+│   ├── util.h / .cpp         # input angka aman, angka acak, persentase
 │   ├── sorting.h / .cpp      # pengurutan
 │   ├── searching.h / .cpp    # pencarian
 │   │
 │   ├── generator.h / .cpp    # pembuatan data sintetis
 │   ├── detector.h / .cpp     # aturan deteksi dan ambang batas
 │   │
-│   ├── evaluation.h / .cpp     # TP/FP/FN/TN, precision, recall, F1, pencarian ambang
+│   ├── evaluation.h / .cpp   # TP/FP/FN/TN, precision, recall, F1, pencarian ambang
 │   │
-│   ├── statistics.h / .cpp    # ringkasan, peringkat, distribusi, statistik per jam
-│   ├── appreance.h / .cpp     # format tabel dan pencetakan hasil
+│   ├── statistics.h / .cpp   # ringkasan, peringkat, distribusi, statistik per jam
+│   ├── appreance.h / .cpp    # format tabel dan pencetakan hasil
 │   │
 │   └── menu.h / .cpp         # alur menu dan interaksi pengguna
-│
-└── tests/
-    └── test_invarian.cpp     # pengecekan konsistensi data (total masuk = total keluar)
 ```
 
 ### 3.2 Lapisan dependensi

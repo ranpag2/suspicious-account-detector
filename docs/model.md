@@ -33,6 +33,7 @@ struct Rek {
     long long in = 0;         // total dana masuk
     long long out = 0;        // total dana keluar
     // hasil deteksi: diisi detektor, awalnya kosong
+    double    rasion = 0;     // rasio
     bool      flag = false;   // true = terindikasi
 };
 
@@ -104,8 +105,6 @@ const int MAX_TRX = 10000;
 | `label` (seluruhnya) | tulis | **dilarang** | baca |
 
 Karena semuanya berjalan dalam satu proses, isolasi dijaga lewat aturan include:
-- `detector.cpp` tidak boleh meng-include `label.h`.
-- Hanya `evaluasi.cpp` dan `menu.cpp` yang boleh meng-include `label.h`.
 - Detektor tidak boleh meng-include apa pun dari `generator`.
 
 ### 4.6 Invarian model data

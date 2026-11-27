@@ -33,18 +33,10 @@ std::string statusRekening(const Dataset& d, const Rek& r);   // TERINDIKASI / N
 // ceil(jumlahData / BARIS_PER_HALAMAN), minimal 1.
 int jumlahHalaman(std::size_t jumlahData);
 
-// Apakah `kata` ada di dalam `teks` (tidak peka huruf besar/kecil, sebagian kata cocok).
-bool memuatTeks(const std::string& teks, const std::string& kata);
-
 // Indeks baris yang salah satu kolom di `kolomCari`-nya memuat `kata`.
 // Dicari pada seluruh data, bukan satu halaman.
 std::vector<int> saringBaris(const std::vector<Baris>& baris, const std::vector<int>& kolomCari,
                              const std::string& kata);
-
-// ---- Pencetakan ------------------------------------------------------------
-// Setiap fungsi tampil* membersihkan layar lebih dulu, lalu mencetak satu page utuh.
-// `pesan` (boleh kosong) dicetak satu kali tepat di bawah judul sebagai "[!] ...".
-void bersihkanLayar();
 
 void tampilMenuUtama(const std::string& pesan);
 void tampilSubmenu(const std::string& judul, const std::vector<std::string>& opsi, const std::string& pesan);
@@ -63,3 +55,5 @@ void tampilInput(const std::string& judul, const std::vector<std::string>& info,
 
 void cetakPrompt(const std::string& teks);   // teks tanpa newline, langsung di-flush
 void tampilSelesai();
+
+std::string rentangJam(int jam);

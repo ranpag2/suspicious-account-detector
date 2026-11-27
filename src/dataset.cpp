@@ -11,8 +11,6 @@ std::vector<LabelSet> label;
 
 int jumlahDataset() { return static_cast<int>(dataset.size()); }
 
-bool indeksValid(int k) { return k >= 0 && k < jumlahDataset(); }
-
 int cariSeed(unsigned seed) {
     for (int k = 0; k < jumlahDataset(); ++k) {
         if (dataset[k].seed == seed) return k;

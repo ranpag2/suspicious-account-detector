@@ -45,9 +45,28 @@ void cetakBaris(const Baris& sel, const std::vector<std::size_t>& lebar) {
     std::cout << baris << "\n";
 }
 
+bool memuatTeks(const std::string& teks, const std::string& kata) {
+    return kecil(teks).find(kecil(kata)) != std::string::npos;
+}
+
+void bersihkanLayar() {
+    // Satu-satunya tempat layar dibersihkan (menu.md 8.3).
+#ifdef _WIN32
+    std::system("cls");
+#else
+    std::cout << "\033[2J\033[3J\033[H" << std::flush;
+#endif
+}
+
+
 }  // namespace
 
 // ---- Pemformatan murni -----------------------------------------------------
+
+std::string rentangJam(int jam) {
+    auto dua = [](int x) { return (x < 10 ? "0" : "") + std::to_string(x); };
+    return dua(jam) + "-" + dua((jam + 1) % 24);
+}
 
 std::string titik(long long n) {
     const bool negatif = n < 0;
@@ -93,10 +112,6 @@ int jumlahHalaman(std::size_t jumlahData) {
     return h == 0 ? 1 : static_cast<int>(h);
 }
 
-bool memuatTeks(const std::string& teks, const std::string& kata) {
-    return kecil(teks).find(kecil(kata)) != std::string::npos;
-}
-
 std::vector<int> saringBaris(const std::vector<Baris>& baris, const std::vector<int>& kolomCari,
                              const std::string& kata) {
     std::vector<int> hasil;
@@ -113,15 +128,6 @@ std::vector<int> saringBaris(const std::vector<Baris>& baris, const std::vector<
 }
 
 // ---- Pencetakan ------------------------------------------------------------
-
-void bersihkanLayar() {
-    // Satu-satunya tempat layar dibersihkan (menu.md 8.3).
-#ifdef _WIN32
-    std::system("cls");
-#else
-    std::cout << "\033[2J\033[3J\033[H" << std::flush;
-#endif
-}
 
 void tampilMenuUtama(const std::string& pesan) {
     bersihkanLayar();
