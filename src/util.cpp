@@ -5,6 +5,8 @@
 #include <cmath>
 #include <cstdlib>
 #include <string>
+#include <algorithm>
+#include <iostream>
 
 namespace {
 
@@ -90,9 +92,48 @@ StatusBaca parseDouble(const std::string& teks, double& hasil, double min, doubl
     return StatusBaca::OK;
 }
 
-// ---- Persentase ------------------------------------------------------------
+// ---- Number ------------------------------------------------------------
 
 double persen(long long bagian, long long total) {
     if (total <= 0) return 0.0;
     return static_cast<double>(bagian) * 100.0 / static_cast<double>(total);
+}
+
+// ---- Teks ------------------------------------------------------------
+
+char kecil(char c) { return static_cast<char>(std::tolower(static_cast<unsigned char>(c))); }
+
+std::string persenTeks(double persen, int d) { return desimal(persen, d) + "%"; }
+
+std::string kecil(const std::string& s) {
+    std::string r = s;
+    for (char& c : r) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return r;
+}
+
+std::string rentangJam(int jam) {
+    auto dua = [](int x) { return (x < 10 ? "0" : "") + std::to_string(x); };
+    return dua(jam) + "-" + dua((jam + 1) % 24);
+}
+
+std::string desimal(double v, int d) {
+    char buf[64];
+    std::snprintf(buf, sizeof buf, "%.*f", d, v);
+    return buf;
+}
+
+std::string titik(long long n) {
+    const bool negatif = n < 0;
+    const unsigned long long u = negatif ? 0ULL - static_cast<unsigned long long>(n)
+                                         : static_cast<unsigned long long>(n);
+    const std::string s = std::to_string(u);
+    std::string hasil;
+    int hitung = 0;
+    for (int i = static_cast<int>(s.size()) - 1; i >= 0; --i) {
+        hasil.push_back(s[static_cast<std::size_t>(i)]);
+        if (++hitung % 3 == 0 && i > 0) hasil.push_back('.');
+    }
+    if (negatif) hasil.push_back('-');
+    std::reverse(hasil.begin(), hasil.end());
+    return hasil;
 }

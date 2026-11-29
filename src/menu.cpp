@@ -448,11 +448,11 @@ void evalSalahTandai() {
     SpecTabel s;
     s.judul = judul;
     s.info = {infoAmbang(ambangUntuk(k)), infoDataset(d)};
-    s.header = {"Rek", "Peran", "Trx Masuk", "Rasio"};
+    s.header = {"Rek", "Peran", "Trx Masuk",  "Trx Keluar", "Rasio"};
     s.kolomCari = {0, 1};
     for (int i : daftarFP(d, l)) {
         const std::size_t u = static_cast<std::size_t>(i);
-        s.baris.push_back({d.rek[u].no, l[u].peran, std::to_string(d.rek[u].masuk), desimal(d.rek[u].rasio)});
+        s.baris.push_back({d.rek[u].no, l[u].peran, std::to_string(d.rek[u].masuk), std::to_string(d.rek[u].keluar), desimal(d.rek[u].rasio)});
     }
     halamanTabel(s);
 }

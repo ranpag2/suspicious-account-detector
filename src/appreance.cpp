@@ -1,6 +1,6 @@
 #include "appreance.h"
+#include "util.h"
 
-#include <algorithm>
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
@@ -10,12 +10,6 @@
 #include "dataset.h"
 
 namespace {
-
-std::string kecil(const std::string& s) {
-    std::string r = s;
-    for (char& c : r) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-    return r;
-}
 
 std::string isi(const std::string& s, std::size_t lebar) {
     return s.size() >= lebar ? s : s + std::string(lebar - s.size(), ' ');
@@ -62,35 +56,6 @@ void bersihkanLayar() {
 }  // namespace
 
 // ---- Pemformatan murni -----------------------------------------------------
-
-std::string rentangJam(int jam) {
-    auto dua = [](int x) { return (x < 10 ? "0" : "") + std::to_string(x); };
-    return dua(jam) + "-" + dua((jam + 1) % 24);
-}
-
-std::string titik(long long n) {
-    const bool negatif = n < 0;
-    const unsigned long long u = negatif ? 0ULL - static_cast<unsigned long long>(n)
-                                         : static_cast<unsigned long long>(n);
-    const std::string s = std::to_string(u);
-    std::string hasil;
-    int hitung = 0;
-    for (int i = static_cast<int>(s.size()) - 1; i >= 0; --i) {
-        hasil.push_back(s[static_cast<std::size_t>(i)]);
-        if (++hitung % 3 == 0 && i > 0) hasil.push_back('.');
-    }
-    if (negatif) hasil.push_back('-');
-    std::reverse(hasil.begin(), hasil.end());
-    return hasil;
-}
-
-std::string desimal(double v, int d) {
-    char buf[64];
-    std::snprintf(buf, sizeof buf, "%.*f", d, v);
-    return buf;
-}
-
-std::string persenTeks(double persen, int d) { return desimal(persen, d) + "%"; }
 
 std::string teksDataset(const Dataset& d) {
     return "Seed(" + std::to_string(d.seed) + "), " + titik(static_cast<long long>(d.rek.size())) +

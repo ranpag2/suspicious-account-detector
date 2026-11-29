@@ -36,8 +36,6 @@ struct RecallPola {
 // dengan rekening. Mengisi `alasan` jika tidak.
 bool bisaDievaluasi(const Dataset& d, const LabelSet& l, std::string& alasan);
 
-Konfusi hitungKonfusi(const Dataset& d, const LabelSet& l);
-Metrik  hitungMetrik(const Konfusi& k);
 Metrik  evaluasi(const Dataset& d, const LabelSet& l);
 
 // Indeks rekening, naik. FN = jahat yang lolos, FP = sah yang salah ditandai.

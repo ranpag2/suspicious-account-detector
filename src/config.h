@@ -34,10 +34,3 @@ inline constexpr const char* LABEL_SUDAH = "SUDAH DETEKSI";
 // Status rekening pada tabel hasil.
 inline constexpr const char* LABEL_TERINDIKASI = "TERINDIKASI";
 inline constexpr const char* LABEL_NORMAL      = "NORMAL";
-
-// ---- Peran (Label.peran) ---------------------------------------------------
-// Peran disimpan sebagai teks bebas supaya Red boleh menambah jenis baru tanpa
-// mengubah kontrak bersama. Daftar ini hanya nama yang sudah disepakati.
-inline constexpr const char* PERAN_BIASA     = "Biasa";
-inline constexpr const char* PERAN_PEDAGANG  = "Pedagang";
-inline constexpr const char* PERAN_PENAMPUNG = "Penampung";

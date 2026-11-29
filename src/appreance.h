@@ -23,9 +23,6 @@ struct SpecTabel {
 };
 
 // ---- Pemformatan murni (tanpa I/O) -----------------------------------------
-std::string titik(long long n);                         // 1555 -> "1.555"
-std::string desimal(double v, int digit = 2);           // 0.7 -> "0.70"
-std::string persenTeks(double persen, int digit = 2);   // 62.5 -> "62.50%"
 std::string teksDataset(const Dataset& d);              // "Seed(43), 1.555 Rekening dan 8.673 Transaksi"
 std::string statusDataset(const Dataset& d);            // LABEL_SUDAH / LABEL_BELUM
 std::string statusRekening(const Dataset& d, const Rek& r);   // TERINDIKASI / NORMAL / "-" (BELUM)
@@ -55,5 +52,3 @@ void tampilInput(const std::string& judul, const std::vector<std::string>& info,
 
 void cetakPrompt(const std::string& teks);   // teks tanpa newline, langsung di-flush
 void tampilSelesai();
-
-std::string rentangJam(int jam);

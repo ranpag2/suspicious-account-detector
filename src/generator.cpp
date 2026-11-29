@@ -58,6 +58,9 @@ const char* const NAMA_JAM[]      = {"malam", "merata", "burst", "siang", "dini"
 const char* const PERAN_PEMAIN    = "Pemain";
 const char* const PERAN_PERANTARA = "Perantara";
 const char* const PERAN_AKHIR     = "Akhir";
+const char* const PERAN_BIASA     = "Biasa";
+const char* const PERAN_PEDAGANG  = "Pedagang";
+const char* const PERAN_PENAMPUNG = "Penampung";
 
 // Setoran per pemain: jumlah transaksi (min, maks) menurut JmlSetor.
 const int SETOR_MIN[] = {3, 1, 2};

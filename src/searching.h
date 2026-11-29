@@ -28,9 +28,6 @@ int cariBiner(const std::vector<T>& v, Banding banding);
 // Nomor lengkap, mis. "R0145". Mengembalikan indeks rekening atau -1.
 int cariRekening(const std::vector<Rek>& rek, const std::string& no);
 
-// Pemeriksaan syarat: apakah nomor rekening terurut menaik tanpa duplikat.
-bool nomorTerurut(const std::vector<Rek>& rek);
-
 // ---- Implementasi template -------------------------------------------------
 
 template <class T, class Banding>

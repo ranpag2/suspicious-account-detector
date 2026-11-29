@@ -1,11 +1,9 @@
 #pragma once
-// Lapisan 1 - utilitas: input angka aman, angka acak, persentase.
+// Lapisan 1 - utilitas: input angka aman, persentase, number, teks.
 // Boleh bergantung pada lapisan 0 saja. Tidak mencetak apa pun: pesan kesalahan
 // dan prompt dicetak oleh pemanggil (menu/tampilan), lihat structure.md 3.3.
-#include <cstdint>
-#include <iostream>
+
 #include <limits>
-#include <random>
 #include <string>
 
 // ---- Input angka aman (menu.md 8.8) ----------------------------------------
@@ -37,6 +35,14 @@ StatusBaca parseUnsigned(const std::string& teks, unsigned& hasil,
 // ("1e-2") diterima; "nan", "inf", dan heksadesimal ditolak.
 StatusBaca parseDouble(const std::string& teks, double& hasil, double min, double max);
 
-// ---- Persentase ------------------------------------------------------------
+// ---- Number ------------------------------------------------------------
 // bagian / total * 100. Mengembalikan 0 jika total <= 0. Tidak dibulatkan.
 double persen(long long bagian, long long total);
+
+// ---- Teks ------------------------------------------------------------------
+char        kecil(char c);                   // 'A' -> 'a'
+std::string kecil(const std::string& s);     // "R0145" -> "r0145"
+std::string rentangJam(int jam);             // "12" -> "12-13"
+std::string titik(long long n);                         // 1555 -> "1.555"
+std::string desimal(double v, int digit = 2);           // 0.7 -> "0.70"
+std::string persenTeks(double persen, int digit = 2);   // 62.5 -> "62.50%"

@@ -17,20 +17,6 @@ std::string dua(double v) {
 
 const char* const TANPA_POLA = "(tanpa pola)";
 
-}  // namespace
-
-bool bisaDievaluasi(const Dataset& d, const LabelSet& l, std::string& alasan) {
-    if (d.status != Status::SUDAH) {
-        alasan = "Dataset belum dideteksi. Jalankan deteksi dahulu.";
-        return false;
-    }
-    if (l.size() != d.rek.size()) {
-        alasan = "Jumlah label tidak sama dengan jumlah rekening";
-        return false;
-    }
-    return true;
-}
-
 Konfusi hitungKonfusi(const Dataset& d, const LabelSet& l) {
     Konfusi k;
     const std::size_t n = std::min(d.rek.size(), l.size());
@@ -51,6 +37,20 @@ Metrik hitungMetrik(const Konfusi& k) {
     m.recall    = bagi(k.tp, static_cast<double>(k.tp) + k.fn);
     m.f1        = bagi(2.0 * m.precision * m.recall, m.precision + m.recall);
     return m;
+}
+
+}  // namespace
+
+bool bisaDievaluasi(const Dataset& d, const LabelSet& l, std::string& alasan) {
+    if (d.status != Status::SUDAH) {
+        alasan = "Dataset belum dideteksi. Jalankan deteksi dahulu.";
+        return false;
+    }
+    if (l.size() != d.rek.size()) {
+        alasan = "Jumlah label tidak sama dengan jumlah rekening";
+        return false;
+    }
+    return true;
 }
 
 Metrik evaluasi(const Dataset& d, const LabelSet& l) { return hitungMetrik(hitungKonfusi(d, l)); }
