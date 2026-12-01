@@ -46,6 +46,15 @@ bool bacaPilihan(int& v, int min, int max) {
     return false;
 }
 
+// Menerima nomor lengkap ("R0145", tidak peka huruf besar/kecil) atau angka saja ("145").
+int cariRekeningMasukan(const Dataset& d, const std::string& masukan) {
+    int i = cariRekening(d.rek, masukan);
+    if (i >= 0) return i;
+    int n = 0;
+    if (parseInt(masukan, n, 1, MAX_REK) == StatusBaca::OK) return cariRekening(d.rek, formatNoRek(n - 1));
+    return -1;
+}
+
 // ---- Ambang yang dipakai saat deteksi tiap dataset -------------------------
 // Dicatat di sini (bukan di Dataset, yang kontraknya dipegang Red/Blue) supaya
 // menu 4.x menjelaskan hasil dengan ambang yang benar walau ambang aktif sudah diubah.
@@ -98,6 +107,7 @@ void halamanTabel(const SpecTabel& s) {
     for (;;) {
         tampilTabel(s, terlihat, halaman, filter, ambilPesan());
         const std::string masukan = pangkas(bacaTeks());
+        if (s.statis) return;
 
         // "00" dicek sebagai teks, sebelum parseInt (yang akan membacanya sebagai 0 = kembali).
         if (masukan == "00") {
@@ -108,8 +118,16 @@ void halamanTabel(const SpecTabel& s) {
                 terlihat = semua;
                 halaman = 1;
             } else {
-                const std::vector<int> hasil = saringBaris(s.baris, s.kolomCari, kata);
-                if (hasil.empty()) {                  // filter lama tetap
+                std::vector<int> hasil;
+                const int idx = s.dataset ? cariRekeningMasukan(*s.dataset, kata) : -1;
+                if (idx >= 0) {
+                    for (int j = 0; j < static_cast<int>(s.idxRek.size()); ++j)
+                        if (s.idxRek[j] == idx) hasil.push_back(j);
+                } else {
+                    hasil = saringBaris(s.baris, s.kolomCari, kata);   // bukan nomor rekening: cari teks biasa
+                }
+                
+                if (hasil.empty()) {
                     pesan("Tidak ada hasil untuk \"" + kata + "\"");
                 } else {
                     filter = kata;
@@ -241,7 +259,9 @@ void statTerindikasi() {
     s.info = {infoAmbang(ambangUntuk(k)), infoDataset(d), "Urut menurut rasio tertinggi"};
     s.header = {"Rek", "Trx Masuk", "Dana Masuk", "Dana Keluar", "Rasio", "Status"};
     s.kolomCari = {0};
+    s.dataset = &d;
     for (int i : peringkatTerindikasi(d)) {
+        s.idxRek.push_back(i);
         const Rek& r = d.rek[static_cast<std::size_t>(i)];
         s.baris.push_back({r.no, std::to_string(r.masuk), std::to_string(r.in), std::to_string(r.out),
                            desimal(r.rasio), statusRekening(d, r)});
@@ -260,7 +280,9 @@ void statPengirim() {
     s.info = {infoDataset(d), "Urut menurut total dana keluar"};
     s.header = {"Rek", "Trx Keluar", "Dana Keluar", "Status"};
     s.kolomCari = {0};
+    s.dataset = &d;
     for (int i : peringkatPengirim(d)) {
+        s.idxRek.push_back(i);
         const Rek& r = d.rek[static_cast<std::size_t>(i)];
         s.baris.push_back({r.no, std::to_string(r.keluar), std::to_string(r.out), statusRekening(d, r)});
     }
@@ -296,7 +318,8 @@ void statPerJam() {
     s.judul = judul;
     s.info = {infoDataset(d)};
     s.header = {"Jam", "Trx", "Total Nominal", "Rata-rata"};
-    s.kolomCari = {0};
+    s.kolomCari = {};
+    s.statis = true;
     for (const BarisJam& b : statistikPerJam(d)) {
         s.baris.push_back({rentangJam(b.jam), std::to_string(b.trx), std::to_string(b.total), std::to_string(b.rata)});
     }
@@ -313,21 +336,13 @@ void statDistribusi() {
     s.judul = judul;
     s.info = {infoDataset(d)};
     s.header = {"Kelompok", "Trx", "Total Nominal", "Porsi"};
-    s.kolomCari = {0};
+    s.kolomCari = {};
+    s.statis = true;
     for (const KelompokNominal& g : distribusiNominal(d)) {
         s.baris.push_back({g.label, std::to_string(g.jumlah), std::to_string(g.total),
                            persenTeks(persen(g.jumlah, static_cast<long long>(d.trx.size())))});
     }
     halamanTabel(s);
-}
-
-// Menerima nomor lengkap ("R0145", tidak peka huruf besar/kecil) atau angka saja ("145").
-int cariRekeningMasukan(const Dataset& d, const std::string& masukan) {
-    int i = cariRekening(d.rek, masukan);
-    if (i >= 0) return i;
-    int n = 0;
-    if (parseInt(masukan, n, 1, MAX_REK) == StatusBaca::OK) return cariRekening(d.rek, formatNoRek(n - 1));
-    return -1;
 }
 
 void statAliranDana() {
@@ -352,8 +367,10 @@ void statAliranDana() {
     s.info = {infoDataset(d), "Rekening: " + asal.no + " | Keluar " + titik(asal.keluar) + " trx, total " + titik(asal.out)};
     s.header = {"Tujuan", "Nominal", "Jam", "Status Tujuan"};
     s.kolomCari = {0};
+    s.dataset = &d;
     for (int i : aliranKeluar(d, idx)) {
         const Trx& t = d.trx[static_cast<std::size_t>(i)];
+        s.idxRek.push_back(t.ke);
         const Rek& tujuan = d.rek[static_cast<std::size_t>(t.ke)];
         s.baris.push_back({tujuan.no, std::to_string(t.nom), std::to_string(t.jam), statusRekening(d, tujuan)});
     }
@@ -430,8 +447,10 @@ void evalLolos() {
     s.judul = judul;
     s.info = {infoAmbang(a), infoDataset(d)};
     s.header = {"Rek", "Peran", "Pola", "Alasan lolos"};
-    s.kolomCari = {0, 1};
+    s.kolomCari = {0,1};
+    s.dataset = &d;
     for (int i : daftarFN(d, l)) {
+        s.idxRek.push_back(i);
         const std::size_t u = static_cast<std::size_t>(i);
         s.baris.push_back({d.rek[u].no, l[u].peran, l[u].pola.empty() ? "-" : l[u].pola, alasanLolos(d.rek[u], a)});
     }
@@ -449,8 +468,10 @@ void evalSalahTandai() {
     s.judul = judul;
     s.info = {infoAmbang(ambangUntuk(k)), infoDataset(d)};
     s.header = {"Rek", "Peran", "Trx Masuk",  "Trx Keluar", "Rasio"};
-    s.kolomCari = {0, 1};
+    s.kolomCari = {0,1};
+    s.dataset = &d;
     for (int i : daftarFP(d, l)) {
+        s.idxRek.push_back(i);
         const std::size_t u = static_cast<std::size_t>(i);
         s.baris.push_back({d.rek[u].no, l[u].peran, std::to_string(d.rek[u].masuk), std::to_string(d.rek[u].keluar), desimal(d.rek[u].rasio)});
     }

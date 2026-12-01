@@ -132,10 +132,11 @@ void tampilPilihDataset(const std::string& judul, const std::string& pesan) {
 void tampilTabel(const SpecTabel& s, const std::vector<int>& terlihat, int halaman,
                  const std::string& filter, const std::string& pesan) {
     const int n = static_cast<int>(terlihat.size());
-    const int semuaHalaman = jumlahHalaman(terlihat.size());
+    const int semuaHalaman = s.statis ? 1 : jumlahHalaman(terlihat.size());
     halaman = std::max(1, std::min(halaman, semuaHalaman));
-    const int mulai = (halaman - 1) * BARIS_PER_HALAMAN;
-    const int akhir = std::min(n, mulai + BARIS_PER_HALAMAN);
+    const int perHalaman = s.statis ? std::max(n, 1) : BARIS_PER_HALAMAN;
+    const int mulai = (halaman - 1) * perHalaman;
+    const int akhir = std::min(n, mulai + perHalaman);
 
     // Lebar kolom dihitung dari seluruh data supaya tidak berubah antar halaman.
     std::vector<std::size_t> lebar(s.header.size() + 1, 0);
@@ -171,7 +172,9 @@ void tampilTabel(const SpecTabel& s, const std::vector<int>& terlihat, int halam
             cetakBaris(sel, lebar);
         }
     }
-    std::cout << "\nType 00 for search | Type page 1-" << semuaHalaman << " | Type 0 back: " << std::flush;
+
+    if (s.statis) std::cout << "\nTekan Enter untuk kembali..." << std::flush;
+    else std::cout << "\nType 00 for search | Type page 1-" << semuaHalaman << " | Type 0 back: " << std::flush;
 }
 
 void tampilRingkasan(const std::string& judul, const std::vector<std::string>& baris, const std::string& pesan) {

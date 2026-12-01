@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "types.h"
+#include "dataset.h"
 
 using Baris = std::vector<std::string>;
 
@@ -20,6 +21,9 @@ struct SpecTabel {
     Baris                    header;
     std::vector<Baris>       baris;       // seluruh data, belum difilter
     std::vector<int>         kolomCari;   // indeks kolom (tanpa "No") yang dicocokkan oleh search
+    const Dataset*           dataset = nullptr;   // diisi = search pakai binary search ke d.rek
+    std::vector<int>         idxRek;              // idxRek[j] = indeks d.rek untuk s.baris[j]
+    bool                     statis = false;
 };
 
 // ---- Pemformatan murni (tanpa I/O) -----------------------------------------
