@@ -30,6 +30,7 @@ Menu
 | Submenu | Pilihan turunan dari menu utama | 3.1-3.7, 4.x | `0` = kembali ke menu utama |
 | Pilih dataset | List dari dataset yang ada pada file `dataset.cpp` | ketika memilih 2, 3.3, 4.2 | `0` = kembali ke submenu asal |
 | Hasil | Output sebuah dataset yang dipilih (tabel atau ringkasan) | hasil memilih dataset | `0` = kembali ke submenu asal |
+
 Menu 1 (Buat Data), 2 (Deteksi), dan 5 (Test) tidak punya submenu.
 Menu 1 dan 4.4 tidak memilih dataset, Menu lainnya pasti memilih dataset.
 

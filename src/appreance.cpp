@@ -112,19 +112,20 @@ void tampilMenuUtama(const std::string& pesan) {
 void tampilSubmenu(const std::string& judul, const std::vector<std::string>& opsi, const std::string& pesan) {
     bersihkanLayar();
     cetakJudul(judul, pesan);
+    for (std::size_t i = 0; i < opsi.size(); ++i) std::cout << "\n" << (i + 1) << ". " << opsi[i];
     std::cout << "\n0. Kembali\n";
-    for (std::size_t i = 0; i < opsi.size(); ++i) std::cout << (i + 1) << ". " << opsi[i] << "\n";
     std::cout << "\nPilih: " << std::flush;
 }
 
 void tampilPilihDataset(const std::string& judul, const std::string& pesan) {
     bersihkanLayar();
     cetakJudul(judul, pesan);
-    std::cout << "Pilih Dataset\n\n0. Kembali\n";
+    std::cout << "Pilih Dataset\n";
     for (int k = 0; k < jumlahDataset(); ++k) {
         const Dataset& d = dataset[static_cast<std::size_t>(k)];
-        std::cout << (k + 1) << ". Dataset: " << teksDataset(d) << " [" << statusDataset(d) << "]\n";
+        std::cout << "\n" << (k + 1) << ". Dataset: " << teksDataset(d) << " [" << statusDataset(d) << "]";
     }
+    std::cout << "\n0. Kembali\n";
     std::cout << "\nPilih: " << std::flush;
 }
 
